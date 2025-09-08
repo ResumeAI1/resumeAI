@@ -1,0 +1,3649 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ultimate Resume Builder | Professional CV Creator</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.3/html2pdf.bundle.min.js"></script>
+
+    <style>
+
+        :root {
+
+            --primary: #4361ee;
+
+            --primary-light: #e6eeff;
+
+            --secondary: #7209b7;
+
+            --accent: #3a0ca3;
+
+            --success: #4cc9f0;
+
+            --dark: #212529;
+
+            --light: #f8f9fa;
+
+            --gray: #6c757d;
+
+            --gray-light: #ced4da;
+
+            --border: #dee2e6;
+
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+
+            --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.12);
+
+            --radius: 12px;
+
+            --transition: all 0.3s ease;
+
+        }
+
+        * {
+
+            margin: 0;
+
+            padding: 0;
+
+            box-sizing: border-box;
+
+        }
+
+        body {
+
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e9f2 100%);
+
+            color: var(--dark);
+
+            line-height: 1.6;
+
+            padding: 20px;
+
+            min-height: 100vh;
+
+        }
+
+        .container {
+
+            max-width: 1400px;
+
+            margin: 0 auto;
+
+            display: grid;
+
+            grid-template-columns: 380px 1fr;
+
+            gap: 24px;
+
+        }
+
+        header {
+
+            grid-column: 1 / -1;
+
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+
+            color: white;
+
+            padding: 20px 30px;
+
+            border-radius: var(--radius);
+
+            margin-bottom: 20px;
+
+            box-shadow: var(--shadow);
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+        }
+
+        header h1 {
+
+            font-weight: 700;
+
+            font-size: 28px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+        }
+
+        header h1 i {
+
+            background: white;
+
+            color: var(--primary);
+
+            width: 45px;
+
+            height: 45px;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+        }
+
+        header p {
+
+            font-size: 15px;
+
+            opacity: 0.9;
+
+            max-width: 600px;
+
+        }
+
+        /* Panel Styling */
+
+        .panel {
+
+            background: white;
+
+            border-radius: var(--radius);
+
+            box-shadow: var(--shadow);
+
+            padding: 24px;
+
+            height: fit-content;
+
+            position: sticky;
+
+            top: 20px;
+
+            overflow-y: auto;
+
+            max-height: calc(100vh - 40px);
+
+        }
+
+        .panel-header {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            margin-bottom: 20px;
+
+            padding-bottom: 15px;
+
+            border-bottom: 1px solid var(--border);
+
+        }
+
+        .panel-header h3 {
+
+            font-weight: 600;
+
+            font-size: 18px;
+
+            color: var(--dark);
+
+        }
+
+        .panel-header i {
+
+            color: var(--primary);
+
+            font-size: 18px;
+
+        }
+
+        .form-group {
+
+            margin-bottom: 18px;
+
+        }
+
+        label {
+
+            display: block;
+
+            font-weight: 500;
+
+            font-size: 14px;
+
+            margin-bottom: 8px;
+
+            color: var(--gray);
+
+        }
+
+        input, textarea, select {
+
+            width: 100%;
+
+            padding: 14px 16px;
+
+            border: 1px solid var(--border);
+
+            border-radius: 8px;
+
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+            font-size: 15px;
+
+            transition: var(--transition);
+
+            background: white;
+
+        }
+
+        input:focus, textarea:focus, select:focus {
+
+            outline: none;
+
+            border-color: var(--primary);
+
+            box-shadow: 0 0 0 3px var(--primary-light);
+
+        }
+
+        textarea {
+
+            min-height: 100px;
+
+            resize: vertical;
+
+        }
+
+        .btn {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 8px;
+
+            padding: 14px 20px;
+
+            border-radius: 8px;
+
+            font-weight: 600;
+
+            font-size: 15px;
+
+            cursor: pointer;
+
+            transition: var(--transition);
+
+            border: none;
+
+            width: 100%;
+
+            margin-bottom: 12px;
+
+        }
+
+        .btn-primary {
+
+            background: var(--primary);
+
+            color: white;
+
+        }
+
+        .btn-primary:hover {
+
+            background: var(--accent);
+
+            transform: translateY(-2px);
+
+            box-shadow: 0 6px 15px rgba(67, 97, 238, 0.3);
+
+        }
+
+        .btn-secondary {
+
+            background: white;
+
+            color: var(--primary);
+
+            border: 1px solid var(--border);
+
+        }
+
+        .btn-secondary:hover {
+
+            background: var(--primary-light);
+
+            border-color: var(--primary);
+
+        }
+
+        .btn-danger {
+
+            background: #ff6b6b;
+
+            color: white;
+
+        }
+
+        .btn-danger:hover {
+
+            background: #fa5252;
+
+        }
+
+        .btn-ai {
+
+            background: linear-gradient(135deg, #3a0ca3 0%, #7209b7 100%);
+
+            color: white;
+
+        }
+
+        .btn-ai:hover {
+
+            background: linear-gradient(135deg, #7209b7 0%, #3a0ca3 100%);
+
+            transform: translateY(-2px);
+
+            box-shadow: 0 6px 15px rgba(114, 9, 183, 0.3);
+
+        }
+
+        /* Template Selector */
+
+        .template-selector {
+
+            display: grid;
+
+            grid-template-columns: repeat(2, 1fr);
+
+            gap: 12px;
+
+            margin-bottom: 20px;
+
+        }
+
+        .template-option {
+
+            position: relative;
+
+            border: 2px solid var(--border);
+
+            border-radius: 8px;
+
+            overflow: hidden;
+
+            cursor: pointer;
+
+            transition: var(--transition);
+
+            height: 100px;
+
+        }
+
+        .template-option:hover {
+
+            transform: translateY(-3px);
+
+            box-shadow: var(--shadow);
+
+        }
+
+        .template-option.active {
+
+            border-color: var(--primary);
+
+            box-shadow: 0 0 0 3px var(--primary-light);
+
+        }
+
+        .template-preview {
+
+            height: 100%;
+
+            display: flex;
+
+            flex-direction: column;
+
+            padding: 10px;
+
+        }
+
+        .template-preview .template-header {
+
+            height: 10px;
+
+            background: var(--primary);
+
+            margin-bottom: 8px;
+
+            border-radius: 2px;
+
+        }
+
+        .template-preview .template-body {
+
+            display: flex;
+
+            flex-grow: 1;
+
+            gap: 8px;
+
+        }
+
+        .template-preview .template-left {
+
+            width: 30%;
+
+            background: var(--primary-light);
+
+            border-radius: 4px;
+
+        }
+
+        .template-preview .template-right {
+
+            width: 70%;
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 6px;
+
+        }
+
+        .template-preview .template-line {
+
+            height: 6px;
+
+            background: var(--gray-light);
+
+            border-radius: 2px;
+
+        }
+
+        .template-preview .template-line.short {
+
+            width: 60%;
+
+        }
+
+        .template-name {
+
+            position: absolute;
+
+            bottom: 0;
+
+            left: 0;
+
+            right: 0;
+
+            background: rgba(0, 0, 0, 0.7);
+
+            color: white;
+
+            font-size: 12px;
+
+            padding: 4px;
+
+            text-align: center;
+
+        }
+
+        /* Multi-field sections */
+
+        .multi-field {
+
+            border: 1px solid var(--border);
+
+            border-radius: var(--radius);
+
+            padding: 15px;
+
+            margin-bottom: 15px;
+
+            position: relative;
+
+        }
+
+        .remove-field {
+
+            position: absolute;
+
+            top: 10px;
+
+            right: 10px;
+
+            background: #ff6b6b;
+
+            color: white;
+
+            width: 25px;
+
+            height: 25px;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            cursor: pointer;
+
+            border: none;
+
+        }
+
+        .add-field-btn {
+
+            background: var(--primary-light);
+
+            color: var(--primary);
+
+            border: 1px dashed var(--primary);
+
+            padding: 10px 15px;
+
+            border-radius: var(--radius);
+
+            cursor: pointer;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            margin-bottom: 20px;
+
+            font-weight: 500;
+
+        }
+
+        .add-field-btn:hover {
+
+            background: var(--primary);
+
+            color: white;
+
+        }
+
+        /* Preview Area */
+
+        .preview-container {
+
+            background: white;
+
+            border-radius: var(--radius);
+
+            box-shadow: var(--shadow);
+
+            padding: 30px;
+
+            min-height: 800px;
+
+        }
+
+        .preview-controls {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            margin-bottom: 20px;
+
+            gap: 15px;
+
+            flex-wrap: wrap;
+
+        }
+
+        .control-group {
+
+            display: flex;
+
+            gap: 15px;
+
+            align-items: center;
+
+            flex-wrap: wrap;
+
+        }
+
+        .color-selector {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+        }
+
+        .color-selector label {
+
+            margin: 0;
+
+            font-weight: 500;
+
+            color: var(--gray);
+
+        }
+
+        /* Resume Template Styles */
+
+        .resume-template {
+
+            background: white;
+
+            padding: 40px;
+
+            height: 100%;
+
+            box-shadow: var(--shadow);
+
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+        }
+
+        .resume-header {
+
+            text-align: center;
+
+            margin-bottom: 30px;
+
+        }
+
+        .resume-header h1 {
+
+            font-size: 36px;
+
+            font-weight: 700;
+
+            color: var(--primary);
+
+            margin-bottom: 5px;
+
+        }
+
+        .resume-header h2 {
+
+            font-size: 20px;
+
+            font-weight: 500;
+
+            color: var(--gray);
+
+            margin-bottom: 15px;
+
+        }
+
+        .contact-info {
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 20px;
+
+            flex-wrap: wrap;
+
+            font-size: 15px;
+
+            color: var(--gray);
+
+        }
+
+        .resume-section {
+
+            margin-bottom: 25px;
+
+        }
+
+        .section-title {
+
+            font-size: 20px;
+
+            font-weight: 600;
+
+            color: var(--primary);
+
+            padding-bottom: 8px;
+
+            border-bottom: 2px solid var(--primary);
+
+            margin-bottom: 15px;
+
+        }
+
+        .experience-item, .education-item, .certification-item, .project-item, .achievement-item {
+
+            margin-bottom: 20px;
+
+        }
+
+        .item-header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            margin-bottom: 8px;
+
+        }
+
+        .item-title {
+
+            font-weight: 600;
+
+            font-size: 18px;
+
+            color: var(--dark);
+
+        }
+
+        .item-subtitle {
+
+            font-weight: 500;
+
+            color: var(--gray);
+
+        }
+
+        .item-date {
+
+            color: var(--gray);
+
+            font-style: italic;
+
+        }
+
+        .skill-list {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
+
+        }
+
+        .skill-item {
+
+            background: var(--primary-light);
+
+            color: var(--primary);
+
+            padding: 6px 14px;
+
+            border-radius: 20px;
+
+            font-size: 14px;
+
+            font-weight: 500;
+
+        }
+
+        .two-column {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 30px;
+
+        }
+
+        /* Responsive Design */
+
+        @media (max-width: 1100px) {
+
+            .container {
+
+                grid-template-columns: 1fr;
+
+            }
+
+            
+
+            .panel {
+
+                position: static;
+
+                margin-bottom: 20px;
+
+            }
+
+            
+
+            .template-selector {
+
+                grid-template-columns: repeat(3, 1fr);
+
+            }
+
+        }
+
+        @media (max-width: 768px) {
+
+            .template-selector {
+
+                grid-template-columns: repeat(2, 1fr);
+
+            }
+
+            
+
+            .preview-controls {
+
+                flex-direction: column;
+
+            }
+
+            
+
+            header {
+
+                flex-direction: column;
+
+                text-align: center;
+
+                gap: 15px;
+
+            }
+
+            
+
+            .two-column {
+
+                grid-template-columns: 1fr;
+
+            }
+
+        }
+
+        /* Animation */
+
+        @keyframes fadeIn {
+
+            from { opacity: 0; transform: translateY(10px); }
+
+            to { opacity: 1; transform: translateY(0); }
+
+        }
+
+        .resume-template {
+
+            animation: fadeIn 0.5s ease;
+
+        }
+
+        /* Modal */
+
+        .modal {
+
+            display: none;
+
+            position: fixed;
+
+            top: 0;
+
+            left: 0;
+
+            width: 100%;
+
+            height: 100%;
+
+            background: rgba(0, 0, 0, 0.5);
+
+            z-index: 1000;
+
+            align-items: center;
+
+            justify-content: center;
+
+        }
+
+        .modal-content {
+
+            background: white;
+
+            padding: 30px;
+
+            border-radius: var(--radius);
+
+            max-width: 500px;
+
+            width: 100%;
+
+            box-shadow: var(--shadow-lg);
+
+        }
+
+        .modal-header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 20px;
+
+        }
+
+        .modal-title {
+
+            font-size: 20px;
+
+            font-weight: 600;
+
+        }
+
+        .close-modal {
+
+            background: none;
+
+            border: none;
+
+            font-size: 24px;
+
+            cursor: pointer;
+
+            color: var(--gray);
+
+        }
+
+        .modal-footer {
+
+            display: flex;
+
+            gap: 10px;
+
+            justify-content: flex-end;
+
+            margin-top: 20px;
+
+        }
+
+        /* Toast notification */
+
+        .toast {
+
+            position: fixed;
+
+            bottom: 20px;
+
+            right: 20px;
+
+            background: var(--dark);
+
+            color: white;
+
+            padding: 12px 20px;
+
+            border-radius: var(--radius);
+
+            box-shadow: var(--shadow-lg);
+
+            z-index: 1001;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            opacity: 0;
+
+            transform: translateY(20px);
+
+            transition: all 0.3s ease;
+
+        }
+
+        .toast.show {
+
+            opacity: 1;
+
+            transform: translateY(0);
+
+        }
+
+        .toast i {
+
+            color: var(--success);
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+
+            <div>
+
+                <h1><i class="fas fa-file-alt"></i> Ultimate Resume Builder</h1>
+
+                <p>Create professional resumes with all sections including work experience, education, skills, projects, and more</p>
+
+            </div>
+
+        </header>
+
+        
+
+        <aside class="panel">
+
+            <div class="panel-header">
+
+                <i class="fas fa-palette"></i>
+
+                <h3>Choose Template</h3>
+
+            </div>
+
+            
+
+            <div class="template-selector">
+
+                <div class="template-option active" data-template="modern">
+
+                    <div class="template-preview">
+
+                        <div class="template-header"></div>
+
+                        <div class="template-body">
+
+                            <div class="template-left"></div>
+
+                            <div class="template-right">
+
+                                <div class="template-line"></div>
+
+                                <div class="template-line short"></div>
+
+                                <div class="template-line"></div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="template-name">Modern</div>
+
+                </div>
+
+                
+
+                <div class="template-option" data-template="professional">
+
+                    <div class="template-preview">
+
+                        <div class="template-header" style="background: #2c3e50;"></div>
+
+                        <div class="template-body">
+
+                            <div class="template-right" style="width: 100%;">
+
+                                <div class="template-line"></div>
+
+                                <div class="template-line"></div>
+
+                                <div class="template-line short"></div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="template-name">Professional</div>
+
+                </div>
+
+            </div>
+
+            
+
+            <div class="panel-header">
+
+                <i class="fas fa-user-circle"></i>
+
+                <h3>Personal Information</h3>
+
+            </div>
+
+            
+
+            <div class="form-group">
+
+                <label for="fullName">Full Name</label>
+
+                <input type="text" id="fullName" placeholder="John Doe">
+
+            </div>
+
+            
+
+            <div class="form-group">
+
+                <label for="jobTitle">Job Title</label>
+
+                <input type="text" id="jobTitle" placeholder="Software Engineer">
+
+            </div>
+
+            
+
+            <div class="form-group">
+
+                <label for="email">Email</label>
+
+                <input type="email" id="email" placeholder="john.doe@example.com">
+
+            </div>
+
+            
+
+            <div class="form-group">
+
+                <label for="phone">Phone</label>
+
+                <input type="text" id="phone" placeholder="+1 (123) 456-7890">
+
+            </div>
+
+            
+
+            <div class="form-group">
+
+                <label for="location">Location</label>
+
+                <input type="text" id="location" placeholder="San Francisco, CA">
+
+            </div>
+
+            
+
+            <div class="form-group">
+
+                <label for="linkedin">LinkedIn</label>
+
+                <input type="text" id="linkedin" placeholder="linkedin.com/in/johndoe">
+
+            </div>
+
+            
+
+            <div class="form-group">
+
+                <label for="portfolio">Portfolio Website</label>
+
+                <input type="text" id="portfolio" placeholder="johndoe.com">
+
+            </div>
+
+            
+
+            <div class="panel-header">
+
+                <i class="fas fa-file-alt"></i>
+
+                <h3>Professional Summary</h3>
+
+            </div>
+
+            
+
+            <div class="form-group">
+
+                <textarea id="summary" placeholder="Experienced professional with expertise in..."></textarea>
+
+            </div>
+
+            
+
+            <button class="btn btn-ai" id="aiSummaryBtn">
+
+                <i class="fas fa-robot"></i> AI Suggest Summary
+
+            </button>
+
+            
+
+            <div class="panel-header">
+
+                <i class="fas fa-briefcase"></i>
+
+                <h3>Work Experience</h3>
+
+            </div>
+
+            
+
+            <div id="experiences-container">
+
+                <div class="multi-field">
+
+                    <button class="remove-field">&times;</button>
+
+                    <div class="form-group">
+
+                        <label>Company</label>
+
+                        <input type="text" class="company" placeholder="Company Name">
+
+                    </div>
+
+                    
+
+                    <div class="form-group">
+
+                        <label>Position</label>
+
+                        <input type="text" class="position" placeholder="Job Title">
+
+                    </div>
+
+                    
+
+                    <div class="form-group">
+
+                        <label>Date Range</label>
+
+                        <input type="text" class="work-date" placeholder="Jan 2020 - Present">
+
+                    </div>
+
+                    
+
+                    <div class="form-group">
+
+                        <label>Responsibilities & Achievements</label>
+
+                        <textarea class="work-description" placeholder="• Developed and maintained...&#10;• Led a team of..."></textarea>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            
+
+            <button class="add-field-btn" id="addExperience">
+
+                <i class="fas fa-plus"></i> Add Another Experience
+
+            </button>
+
+            
+
+            <div class="panel-header">
+
+                <i class="fas fa-graduation-cap"></i>
+
+                <h3>Education</h3>
+
+            </div>
+
+            
+
+            <div id="education-container">
+
+                <div class="multi-field">
+
+                    <button class="remove-field">&times;</button>
+
+                    <div class="form-group">
+
+                        <label>Institution</label>
+
+                        <input type="text" class="school" placeholder="University Name">
+
+                    </div>
+
+                    
+
+                    <div class="form-group">
+
+                        <label>Degree</label>
+
+                        <input type="text" class="degree" placeholder="Bachelor of Science">
+
+                    </div>
+
+                    
+
+                    <div class="form-group">
+
+                        <label>Graduation Year</label>
+
+                        <input type="text" class="education-date" placeholder="2020">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            
+
+            <button class="add-field-btn" id="addEducation">
+
+                <i class="fas fa-plus"></i> Add Another Education
+
+            </button>
+
+            
+
+            <div class="panel-header">
+
+                <i class="fas fa-star"></i>
+
+                <h3>Skills</h3>
+
+            </div>
+
+            
+
+            <div class="form-group">
+
+                <label for="hardSkills">Hard Skills (Technical)</label>
+
+                <input type="text" id="hardSkills" placeholder="JavaScript, React, Node.js, Python">
+
+            </div>
+
+            
+
+            <div class="form-group">
+
+                <label for="softSkills">Soft Skills</label>
+
+                <input type="text" id="softSkills" placeholder="Communication, Leadership, Problem-solving">
+
+            </div>
+
+            
+
+            <div class="panel-header">
+
+                <i class="fas fa-certificate"></i>
+
+                <h3>Certifications & Training</h3>
+
+            </div>
+
+            
+
+            <div id="certifications-container">
+
+                <div class="multi-field">
+
+                    <button class="remove-field">&times;</button>
+
+                    <div class="form-group">
+
+                        <label>Certification Name</label>
+
+                        <input type="text" class="certification-name" placeholder="AWS Certified Developer">
+
+                    </div>
+
+                    
+
+                    <div class="form-group">
+
+                        <label>Issuing Organization</label>
+
+                        <input type="text" class="certification-org" placeholder="Amazon Web Services">
+
+                    </div>
+
+                    
+
+                    <div class="form-group">
+
+                        <label>Year</label>
+
+                        <input type="text" class="certification-year" placeholder="2021">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            
+
+            <button class="add-field-btn" id="addCertification">
+
+                <i class="fas fa-plus"></i> Add Another Certification
+
+            </button>
+
+            
+
+            <div class="panel-header">
+
+                <i class="fas fa-code-branch"></i>
+
+                <h3>Projects</h3>
+
+            </div>
+
+            
+
+            <div id="projects-container">
+
+                <div class="multi-field">
+
+                    <button class="remove-field">&times;</button>
+
+                    <div class="form-group">
+
+                        <label>Project Name</label>
+
+                        <input type="text" class="project-name" placeholder="E-commerce Website">
+
+                    </div>
+
+                    
+
+                    <div class="form-group">
+
+                        <label>Technologies Used</label>
+
+                        <input type="text" class="project-tech" placeholder="React, Node.js, MongoDB">
+
+                    </div>
+
+                    
+
+                    <div class="form-group">
+
+                        <label>Description</label>
+
+                        <textarea class="project-description" placeholder="Developed a full-stack e-commerce platform with..."></textarea>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            
+
+            <button class="add-field-btn" id="addProject">
+
+                <i class="fas fa-plus"></i> Add Another Project
+
+            </button>
+
+            
+
+            <div class="panel-header">
+
+                <i class="fas fa-trophy"></i>
+
+                <h3>Achievements & Awards</h3>
+
+            </div>
+
+            
+
+            <div id="achievements-container">
+
+                <div class="multi-field">
+
+                    <button class="remove-field">&times;</button>
+
+                    <div class="form-group">
+
+                        <label>Award Name</label>
+
+                        <input type="text" class="achievement-name" placeholder="Employee of the Year">
+
+                    </div>
+
+                    
+
+                    <div class="form-group">
+
+                        <label>Issuing Organization</label>
+
+                        <input type="text" class="achievement-org" placeholder="Company Inc.">
+
+                    </div>
+
+                    
+
+                    <div class="form-group">
+
+                        <label>Year</label>
+
+                        <input type="text" class="achievement-year" placeholder="2022">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            
+
+            <button class="add-field-btn" id="addAchievement">
+
+                <i class="fas fa-plus"></i> Add Another Achievement
+
+            </button>
+
+            
+
+            <div class="panel-header">
+
+                <i class="fas fa-language"></i>
+
+                <h3>Languages</h3>
+
+            </div>
+
+            
+
+            <div class="form-group">
+
+                <input type="text" id="languages" placeholder="English (Native), Spanish (Intermediate)">
+
+            </div>
+
+            
+
+            <div class="panel-header">
+
+                <i class="fas fa-heart"></i>
+
+                <h3>Interests & Hobbies</h3>
+
+            </div>
+
+            
+
+            <div class="form-group">
+
+                <input type="text" id="interests" placeholder="Photography, Hiking, Reading, Chess">
+
+            </div>
+
+            
+
+            <button class="btn btn-ai" id="aiGenerateBtn">
+
+                <i class="fas fa-wand-magic-sparkles"></i> AI Generate Full Resume
+
+            </button>
+
+            
+
+            <button class="btn btn-primary" id="generateBtn">
+
+                <i class="fas fa-eye"></i> Generate Preview
+
+            </button>
+
+            
+
+            <button class="btn btn-secondary" id="downloadPdfBtn">
+
+                <i class="fas fa-download"></i> Download PDF
+
+            </button>
+
+            
+
+            <button class="btn btn-secondary" id="downloadDocxBtn">
+
+                <i class="fas fa-file-word"></i> Download DOCX
+
+            </button>
+
+            
+
+            <button class="btn btn-danger" id="resetBtn">
+
+                <i class="fas fa-eraser"></i> Reset
+
+            </button>
+
+        </aside>
+
+        
+
+        <main class="preview-container">
+
+            <div class="preview-controls">
+
+                <div class="control-group">
+
+                    <div class="color-selector">
+
+                        <label for="colorPicker">Accent Color:</label>
+
+                        <input type="color" id="colorPicker" value="#4361ee">
+
+                    </div>
+
+                    
+
+                    <div class="color-selector">
+
+                        <label for="fontFamily">Font:</label>
+
+                        <select id="fontFamily">
+
+                            <option value="Segoe UI">Segoe UI</option>
+
+                            <option value="Arial">Arial</option>
+
+                            <option value="Georgia">Georgia</option>
+
+                            <option value="Verdana">Verdana</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                
+
+                <div class="control-group">
+
+                    <button class="btn btn-secondary" id="editToggle">
+
+                        <i class="fas fa-edit"></i> Toggle Edit Mode
+
+                    </button>
+
+                    
+
+                    <button class="btn btn-secondary" id="printBtn">
+
+                        <i class="fas fa-print"></i> Print Resume
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            
+
+            <div id="resumePreview">
+
+                <div class="resume-template">
+
+                    <div class="resume-header">
+
+                        <h1>John Doe</h1>
+
+                        <h2>Software Engineer</h2>
+
+                        <div class="contact-info">
+
+                            <span>john.doe@example.com</span>
+
+                            <span>+1 (123) 456-7890</span>
+
+                            <span>San Francisco, CA</span>
+
+                            <span>linkedin.com/in/johndoe</span>
+
+                        </div>
+
+                    </div>
+
+                    
+
+                    <div class="resume-section">
+
+                        <h3 class="section-title">Professional Summary</h3>
+
+                        <p>Experienced software engineer with 5+ years of expertise in developing scalable web applications using modern technologies. Strong problem-solving skills and passion for clean code architecture.</p>
+
+                    </div>
+
+                    
+
+                    <div class="resume-section">
+
+                        <h3 class="section-title">Work Experience</h3>
+
+                        <div class="experience-item">
+
+                            <div class="item-header">
+
+                                <div>
+
+                                    <div class="item-title">Senior Software Engineer</div>
+
+                                    <div class="item-subtitle">Tech Company Inc.</div>
+
+                                </div>
+
+                                <div class="item-date">Jan 2020 - Present</div>
+
+                            </div>
+
+                            <p>Led development of customer portal that increased user engagement by 35%. Implemented CI/CD pipeline reducing deployment time by 60%.</p>
+
+                        </div>
+
+                        
+
+                        <div class="experience-item">
+
+                            <div class="item-header">
+
+                                <div>
+
+                                    <div class="item-title">Software Developer</div>
+
+                                    <div class="item-subtitle">Startup Solutions</div>
+
+                                </div>
+
+                                <div class="item-date">Jun 2017 - Dec 2019</div>
+
+                            </div>
+
+                            <p>Developed and maintained RESTful APIs for mobile applications. Collaborated with product team to implement new features.</p>
+
+                        </div>
+
+                    </div>
+
+                    
+
+                    <div class="two-column">
+
+                        <div>
+
+                            <div class="resume-section">
+
+                                <h3 class="section-title">Education</h3>
+
+                                <div class="education-item">
+
+                                    <div class="item-header">
+
+                                        <div>
+
+                                            <div class="item-title">Bachelor of Science in Computer Science</div>
+
+                                            <div class="item-subtitle">University of Technology</div>
+
+                                        </div>
+
+                                        <div class="item-date">2017</div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            
+
+                            <div class="resume-section">
+
+                                <h3 class="section-title">Skills</h3>
+
+                                <div class="skill-list">
+
+                                    <div class="skill-item">JavaScript</div>
+
+                                    <div class="skill-item">React</div>
+
+                                    <div class="skill-item">Node.js</div>
+
+                                    <div class="skill-item">Python</div>
+
+                                    <div class="skill-item">AWS</div>
+
+                                    <div class="skill-item">Docker</div>
+
+                                    <div class="skill-item">SQL</div>
+
+                                    <div class="skill-item">Communication</div>
+
+                                    <div class="skill-item">Leadership</div>
+
+                                </div>
+
+                            </div>
+
+                            
+
+                            <div class="resume-section">
+
+                                <h3 class="section-title">Languages</h3>
+
+                                <p>English (Native), Spanish (Intermediate)</p>
+
+                            </div>
+
+                        </div>
+
+                        
+
+                        <div>
+
+                            <div class="resume-section">
+
+                                <h3 class="section-title">Certifications</h3>
+
+                                <div class="certification-item">
+
+                                    <div class="item-header">
+
+                                        <div>
+
+                                            <div class="item-title">AWS Certified Developer</div>
+
+                                            <div class="item-subtitle">Amazon Web Services</div>
+
+                                        </div>
+
+                                        <div class="item-date">2021</div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            
+
+                            <div class="resume-section">
+
+                                <h3 class="section-title">Projects</h3>
+
+                                <div class="project-item">
+
+                                    <div class="item-header">
+
+                                        <div class="item-title">E-commerce Platform</div>
+
+                                    </div>
+
+                                    <p>Developed a full-stack e-commerce website using React and Node.js with payment integration.</p>
+
+                                </div>
+
+                            </div>
+
+                            
+
+                            <div class="resume-section">
+
+                                <h3 class="section-title">Achievements</h3>
+
+                                <div class="achievement-item">
+
+                                    <div class="item-header">
+
+                                        <div class="item-title">Employee of the Year</div>
+
+                                        <div class="item-date">2022</div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            
+
+                            <div class="resume-section">
+
+                                <h3 class="section-title">Interests</h3>
+
+                                <p>Photography, Hiking, Reading, Chess</p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- Donation Modal -->
+
+    <div class="modal" id="donationModal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h3 class="modal-title">Support This Project</h3>
+
+                <button class="close-modal">&times;</button>
+
+            </div>
+
+            <p>If you found this resume builder helpful, please consider supporting its development.</p>
+
+            <div class="modal-footer">
+
+                <button class="btn btn-primary" onclick="window.open('https://destream.net/live/Idrees4218/donate', '_blank')">Donate Now</button>
+
+                <button class="btn btn-secondary" id="skipDonation">Skip</button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Toast Notification -->
+
+    <div class="toast" id="toast">
+
+        <i class="fas fa-check-circle"></i>
+
+        <span id="toastMessage"></span>
+
+    </div>
+
+    <script>
+
+        document.addEventListener('DOMContentLoaded', function() {
+
+            // DOM Elements
+
+            const templateOptions = document.querySelectorAll('.template-option');
+
+            const colorPicker = document.getElementById('colorPicker');
+
+            const fontFamily = document.getElementById('fontFamily');
+
+            const generateBtn = document.getElementById('generateBtn');
+
+            const aiSummaryBtn = document.getElementById('aiSummaryBtn');
+
+            const aiGenerateBtn = document.getElementById('aiGenerateBtn');
+
+            const downloadPdfBtn = document.getElementById('downloadPdfBtn');
+
+            const downloadDocxBtn = document.getElementById('downloadDocxBtn');
+
+            const resetBtn = document.getElementById('resetBtn');
+
+            const editToggle = document.getElementById('editToggle');
+
+            const printBtn = document.getElementById('printBtn');
+
+            const resumePreview = document.getElementById('resumePreview');
+
+            const donationModal = document.getElementById('donationModal');
+
+            const closeModal = document.querySelector('.close-modal');
+
+            const skipDonation = document.getElementById('skipDonation');
+
+            const toast = document.getElementById('toast');
+
+            const toastMessage = document.getElementById('toastMessage');
+
+            const addExperienceBtn = document.getElementById('addExperience');
+
+            const addEducationBtn = document.getElementById('addEducation');
+
+            const addCertificationBtn = document.getElementById('addCertification');
+
+            const addProjectBtn = document.getElementById('addProject');
+
+            const addAchievementBtn = document.getElementById('addAchievement');
+
+            const experiencesContainer = document.getElementById('experiences-container');
+
+            const educationContainer = document.getElementById('education-container');
+
+            const certificationsContainer = document.getElementById('certifications-container');
+
+            const projectsContainer = document.getElementById('projects-container');
+
+            const achievementsContainer = document.getElementById('achievements-container');
+
+            
+
+            // Current state
+
+            let currentTemplate = 'modern';
+
+            let isEditMode = false;
+
+            
+
+            // Initialize the app
+
+            function init() {
+
+                // Set up template selection
+
+                templateOptions.forEach(option => {
+
+                    option.addEventListener('click', () => {
+
+                        templateOptions.forEach(opt => opt.classList.remove('active'));
+
+                        option.classList.add('active');
+
+                        currentTemplate = option.dataset.template;
+
+                        generateResume();
+
+                    });
+
+                });
+
+                
+
+                // Set up color picker
+
+                colorPicker.addEventListener('input', function() {
+
+                    document.documentElement.style.setProperty('--primary', this.value);
+
+                    generateResume();
+
+                });
+
+                
+
+                // Set up font family selector
+
+                fontFamily.addEventListener('change', function() {
+
+                    generateResume();
+
+                });
+
+                
+
+                // Set up generate button
+
+                generateBtn.addEventListener('click', generateResume);
+
+                
+
+                // Set up AI summary button
+
+                aiSummaryBtn.addEventListener('click', generateAiSummary);
+
+                
+
+                // Set up AI generate button
+
+                aiGenerateBtn.addEventListener('click', generateFullResume);
+
+                
+
+                // Set up download buttons
+
+                downloadPdfBtn.addEventListener('click', downloadPdf);
+
+                downloadDocxBtn.addEventListener('click', downloadDocx);
+
+                
+
+                // Set up reset button
+
+                resetBtn.addEventListener('click', resetForm);
+
+                
+
+                // Set up edit toggle
+
+                editToggle.addEventListener('click', toggleEditMode);
+
+                
+
+                // Set up print button
+
+                printBtn.addEventListener('click', printResume);
+
+                
+
+                // Set up modal
+
+                closeModal.addEventListener('click', () => donationModal.style.display = 'none');
+
+                skipDonation.addEventListener('click', () => donationModal.style.display = 'none');
+
+                
+
+                // Set up add field buttons
+
+                addExperienceBtn.addEventListener('click', addExperienceField);
+
+                addEducationBtn.addEventListener('click', addEducationField);
+
+                addCertificationBtn.addEventListener('click', addCertificationField);
+
+                addProjectBtn.addEventListener('click', addProjectField);
+
+                addAchievementBtn.addEventListener('click', addAchievementField);
+
+                
+
+                // Set up remove field buttons
+
+                document.addEventListener('click', function(e) {
+
+                    if (e.target.classList.contains('remove-field')) {
+
+                        if (e.target.closest('.multi-field').parentElement.children.length > 1) {
+
+                            e.target.closest('.multi-field').remove();
+
+                        } else {
+
+                            showToast('You need at least one entry');
+
+                        }
+
+                    }
+
+                });
+
+                
+
+                // Generate initial resume
+
+                generateResume();
+
+            }
+
+            
+
+            // Generate resume based on current template
+
+            function generateResume() {
+
+                // Get form values
+
+                const fullName = document.getElementById('fullName').value || 'John Doe';
+
+                const jobTitle = document.getElementById('jobTitle').value || 'Software Engineer';
+
+                const email = document.getElementById('email').value || 'john.doe@example.com';
+
+                const phone = document.getElementById('phone').value || '+1 (123) 456-7890';
+
+                const location = document.getElementById('location').value || 'San Francisco, CA';
+
+                const linkedin = document.getElementById('linkedin').value || 'linkedin.com/in/johndoe';
+
+                const portfolio = document.getElementById('portfolio').value || 'johndoe.com';
+
+                const summary = document.getElementById('summary').value || 'Experienced professional with expertise in developing scalable solutions. Strong problem-solving skills and passion for clean code architecture.';
+
+                const hardSkills = document.getElementById('hardSkills').value || 'JavaScript, React, Node.js, Python, AWS, Docker, SQL';
+
+                const softSkills = document.getElementById('softSkills').value || 'Communication, Leadership, Problem-solving';
+
+                const languages = document.getElementById('languages').value || 'English (Native), Spanish (Intermediate)';
+
+                const interests = document.getElementById('interests').value || 'Photography, Hiking, Reading, Chess';
+
+                
+
+                // Get experiences
+
+                const experiences = [];
+
+                document.querySelectorAll('#experiences-container .multi-field').forEach(field => {
+
+                    experiences.push({
+
+                        company: field.querySelector('.company').value || 'Tech Company Inc.',
+
+                        position: field.querySelector('.position').value || 'Senior Software Engineer',
+
+                        date: field.querySelector('.work-date').value || 'Jan 2020 - Present',
+
+                        description: field.querySelector('.work-description').value || 'Led development of customer portal that increased user engagement by 35%. Implemented CI/CD pipeline reducing deployment time by 60%.'
+
+                    });
+
+                });
+
+                
+
+                // Get education
+
+                const education = [];
+
+                document.querySelectorAll('#education-container .multi-field').forEach(field => {
+
+                    education.push({
+
+                        school: field.querySelector('.school').value || 'University of Technology',
+
+                        degree: field.querySelector('.degree').value || 'Bachelor of Science in Computer Science',
+
+                        date: field.querySelector('.education-date').value || '2017'
+
+                    });
+
+                });
+
+                
+
+                // Get certifications
+
+                const certifications = [];
+
+                document.querySelectorAll('#certifications-container .multi-field').forEach(field => {
+
+                    certifications.push({
+
+                        name: field.querySelector('.certification-name').value || 'AWS Certified Developer',
+
+                        organization: field.querySelector('.certification-org').value || 'Amazon Web Services',
+
+                        date: field.querySelector('.certification-year').value || '2021'
+
+                    });
+
+                });
+
+                
+
+                // Get projects
+
+                const projects = [];
+
+                document.querySelectorAll('#projects-container .multi-field').forEach(field => {
+
+                    projects.push({
+
+                        name: field.querySelector('.project-name').value || 'E-commerce Platform',
+
+                        tech: field.querySelector('.project-tech').value || 'React, Node.js, MongoDB',
+
+                        description: field.querySelector('.project-description').value || 'Developed a full-stack e-commerce website with payment integration and user authentication.'
+
+                    });
+
+                });
+
+                
+
+                // Get achievements
+
+                const achievements = [];
+
+                document.querySelectorAll('#achievements-container .multi-field').forEach(field => {
+
+                    achievements.push({
+
+                        name: field.querySelector('.achievement-name').value || 'Employee of the Year',
+
+                        organization: field.querySelector('.achievement-org').value || 'Company Inc.',
+
+                        date: field.querySelector('.achievement-year').value || '2022'
+
+                    });
+
+                });
+
+                
+
+                // Generate skills HTML
+
+                const hardSkillsList = hardSkills.split(',').map(skill => 
+
+                    `<div class="skill-item">${skill.trim()}</div>`
+
+                ).join('');
+
+                
+
+                const softSkillsList = softSkills.split(',').map(skill => 
+
+                    `<div class="skill-item">${skill.trim()}</div>`
+
+                ).join('');
+
+                
+
+                // Generate experiences HTML
+
+                let experiencesHTML = '';
+
+                experiences.forEach(exp => {
+
+                    experiencesHTML += `
+
+                        <div class="experience-item">
+
+                            <div class="item-header">
+
+                                <div>
+
+                                    <div class="item-title">${exp.position}</div>
+
+                                    <div class="item-subtitle">${exp.company}</div>
+
+                                </div>
+
+                                <div class="item-date">${exp.date}</div>
+
+                            </div>
+
+                            <p>${exp.description}</p>
+
+                        </div>
+
+                    `;
+
+                });
+
+                
+
+                // Generate education HTML
+
+                let educationHTML = '';
+
+                education.forEach(edu => {
+
+                    educationHTML += `
+
+                        <div class="education-item">
+
+                            <div class="item-header">
+
+                                <div>
+
+                                    <div class="item-title">${edu.degree}</div>
+
+                                    <div class="item-subtitle">${edu.school}</div>
+
+                                </div>
+
+                                <div class="item-date">${edu.date}</div>
+
+                            </div>
+
+                        </div>
+
+                    `;
+
+                });
+
+                
+
+                // Generate certifications HTML
+
+                let certificationsHTML = '';
+
+                certifications.forEach(cert => {
+
+                    certificationsHTML += `
+
+                        <div class="certification-item">
+
+                            <div class="item-header">
+
+                                <div>
+
+                                    <div class="item-title">${cert.name}</div>
+
+                                    <div class="item-subtitle">${cert.organization}</div>
+
+                                </div>
+
+                                <div class="item-date">${cert.date}</div>
+
+                            </div>
+
+                        </div>
+
+                    `;
+
+                });
+
+                
+
+                // Generate projects HTML
+
+                let projectsHTML = '';
+
+                projects.forEach(proj => {
+
+                    projectsHTML += `
+
+                        <div class="project-item">
+
+                            <div class="item-header">
+
+                                <div class="item-title">${proj.name}</div>
+
+                            </div>
+
+                            <p><strong>Technologies:</strong> ${proj.tech}</p>
+
+                            <p>${proj.description}</p>
+
+                        </div>
+
+                    `;
+
+                });
+
+                
+
+                // Generate achievements HTML
+
+                let achievementsHTML = '';
+
+                achievements.forEach(ach => {
+
+                    achievementsHTML += `
+
+                        <div class="achievement-item">
+
+                            <div class="item-header">
+
+                                <div class="item-title">${ach.name}</div>
+
+                                <div class="item-date">${ach.date}</div>
+
+                            </div>
+
+                            ${ach.organization ? `<div class="item-subtitle">${ach.organization}</div>` : ''}
+
+                        </div>
+
+                    `;
+
+                });
+
+                
+
+                // Contact info HTML
+
+                let contactHTML = `
+
+                    <span>${email}</span>
+
+                    <span>${phone}</span>
+
+                    <span>${location}</span>
+
+                `;
+
+                
+
+                if (linkedin) {
+
+                    contactHTML += `<span>${linkedin}</span>`;
+
+                }
+
+                
+
+                if (portfolio) {
+
+                    contactHTML += `<span>${portfolio}</span>`;
+
+                }
+
+                
+
+                // Template-specific HTML
+
+                let resumeHTML = '';
+
+                const selectedFont = fontFamily.value;
+
+                
+
+                resumeHTML = `
+
+                    <div class="resume-template" style="font-family: '${selectedFont}', sans-serif;">
+
+                        <div class="resume-header">
+
+                            <h1>${fullName}</h1>
+
+                            <h2>${jobTitle}</h2>
+
+                            <div class="contact-info">
+
+                                ${contactHTML}
+
+                            </div>
+
+                        </div>
+
+                        
+
+                        <div class="resume-section">
+
+                            <h3 class="section-title">Professional Summary</h3>
+
+                            <p>${summary}</p>
+
+                        </div>
+
+                        
+
+                        <div class="resume-section">
+
+                            <h3 class="section-title">Work Experience</h3>
+
+                            ${experiencesHTML}
+
+                        </div>
+
+                        
+
+                        <div class="two-column">
+
+                            <div>
+
+                                <div class="resume-section">
+
+                                    <h3 class="section-title">Education</h3>
+
+                                    ${educationHTML}
+
+                                </div>
+
+                                
+
+                                <div class="resume-section">
+
+                                    <h3 class="section-title">Skills</h3>
+
+                                    <h4>Technical Skills</h4>
+
+                                    <div class="skill-list">
+
+                                        ${hardSkillsList}
+
+                                    </div>
+
+                                    <h4>Soft Skills</h4>
+
+                                    <div class="skill-list">
+
+                                        ${softSkillsList}
+
+                                    </div>
+
+                                </div>
+
+                                
+
+                                <div class="resume-section">
+
+                                    <h3 class="section-title">Languages</h3>
+
+                                    <p>${languages}</p>
+
+                                </div>
+
+                            </div>
+
+                            
+
+                            <div>
+
+                                <div class="resume-section">
+
+                                    <h3 class="section-title">Certifications</h3>
+
+                                    ${certificationsHTML}
+
+                                </div>
+
+                                
+
+                                <div class="resume-section">
+
+                                    <h3 class="section-title">Projects</h3>
+
+                                    ${projectsHTML}
+
+                                </div>
+
+                                
+
+                                <div class="resume-section">
+
+                                    <h3 class="section-title">Achievements</h3>
+
+                                    ${achievementsHTML}
+
+                                </div>
+
+                                
+
+                                <div class="resume-section">
+
+                                    <h3 class="section-title">Interests</h3>
+
+                                    <p>${interests}</p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                `;
+
+                
+
+                resumePreview.innerHTML = resumeHTML;
+
+            }
+
+            
+
+            // Generate AI summary
+
+            async function generateAiSummary() {
+
+                const jobTitle = document.getElementById('jobTitle').value || 'Software Engineer';
+
+                const hardSkills = document.getElementById('hardSkills').value || 'JavaScript, React, Node.js';
+
+                
+
+                try {
+
+                    aiSummaryBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating...';
+
+                    
+
+                    // Simulate API call
+
+                    await new Promise(resolve => setTimeout(resolve, 1500));
+
+                    
+
+                    const summaries = {
+
+                        'Software Engineer': [
+
+                            `Experienced ${jobTitle} with expertise in ${hardSkills}. Skilled in developing scalable web applications, implementing CI/CD pipelines, and collaborating with cross-functional teams to deliver high-quality software solutions.`,
+
+                            `Results-driven ${jobTitle} with a strong background in ${hardSkills}. Proven track record of designing and implementing efficient, maintainable code that meets business requirements and improves user experience.`
+
+                        ],
+
+                        'Data Scientist': [
+
+                            `Analytical ${jobTitle} with expertise in ${hardSkills}. Experienced in developing machine learning models, performing statistical analysis, and translating complex data into actionable insights for business decision-making.`
+
+                        ],
+
+                        'Product Manager': [
+
+                            `Strategic ${jobTitle} with expertise in ${hardSkills}. Skilled in leading cross-functional teams, defining product vision, and delivering user-centered solutions that drive business growth and customer satisfaction.`
+
+                        ],
+
+                        'default': [
+
+                            `Experienced ${jobTitle} with expertise in ${hardSkills}. Strong problem-solving skills and a proven track record of delivering high-quality results in fast-paced environments. Excellent communication and collaboration abilities.`
+
+                        ]
+
+                    };
+
+                    
+
+                    let relevantSummaries = summaries[jobTitle] || summaries['default'];
+
+                    const randomSummary = relevantSummaries[Math.floor(Math.random() * relevantSummaries.length)];
+
+                    
+
+                    document.getElementById('summary').value = randomSummary;
+
+                    
+
+                    generateResume();
+
+                    showToast('AI summary generated successfully!');
+
+                } catch (error) {
+
+                    console.error('Error generating AI summary:', error);
+
+                    showToast('Failed to generate AI summary. Please try again.', true);
+
+                } finally {
+
+                    aiSummaryBtn.innerHTML = '<i class="fas fa-robot"></i> AI Suggest Summary';
+
+                }
+
+            }
+
+            
+
+            // Generate full resume with AI
+
+            async function generateFullResume() {
+
+                const fullName = document.getElementById('fullName').value || 'John Doe';
+
+                const jobTitle = document.getElementById('jobTitle').value || 'Software Engineer';
+
+                
+
+                try {
+
+                    aiGenerateBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating...';
+
+                    
+
+                    // Simulate API call
+
+                    await new Promise(resolve => setTimeout(resolve, 2000));
+
+                    
+
+                    // Fill in sample data based on job title
+
+                    document.getElementById('email').value = `${fullName.toLowerCase().replace(/\s+/g, '.')}@example.com`;
+
+                    document.getElementById('phone').value = '+1 (555) 123-4567';
+
+                    document.getElementById('location').value = 'San Francisco, CA';
+
+                    document.getElementById('linkedin').value = `linkedin.com/in/${fullName.toLowerCase().replace(/\s+/g, '')}`;
+
+                    document.getElementById('portfolio').value = `${fullName.toLowerCase().replace(/\s+/g, '')}.com`;
+
+                    
+
+                    // Clear existing multi-field entries
+
+                    experiencesContainer.innerHTML = '';
+
+                    educationContainer.innerHTML = '';
+
+                    certificationsContainer.innerHTML = '';
+
+                    projectsContainer.innerHTML = '';
+
+                    achievementsContainer.innerHTML = '';
+
+                    
+
+                    // Add sample experiences
+
+                    addExperienceField();
+
+                    const firstExp = experiencesContainer.querySelector('.multi-field');
+
+                    firstExp.querySelector('.company').value = 'Tech Innovations Inc.';
+
+                    firstExp.querySelector('.position').value = jobTitle;
+
+                    firstExp.querySelector('.work-date').value = 'Jan 2020 - Present';
+
+                    
+
+                    if (jobTitle.includes('Software') || jobTitle.includes('Developer')) {
+
+                        firstExp.querySelector('.work-description').value = 'Led development of customer portal that increased user engagement by 35%. Implemented CI/CD pipeline reducing deployment time by 60%. Mentored junior developers and conducted code reviews to maintain high code quality standards.';
+
+                        document.getElementById('hardSkills').value = 'JavaScript, React, Node.js, Python, AWS, Docker, SQL, Git, REST APIs, Agile Methodologies';
+
+                        document.getElementById('softSkills').value = 'Communication, Leadership, Problem-solving, Teamwork, Time Management';
+
+                        document.getElementById('summary').value = `Experienced ${jobTitle} with 5+ years of expertise in full-stack development. Strong problem-solving skills with a passion for creating efficient, scalable applications. Excellent collaborator with cross-functional teams to deliver high-quality software solutions.`;
+
+                        
+
+                        addExperienceField();
+
+                        const secondExp = experiencesContainer.querySelectorAll('.multi-field')[1];
+
+                        secondExp.querySelector('.company').value = 'Digital Solutions LLC';
+
+                        secondExp.querySelector('.position').value = 'Mid-Level Developer';
+
+                        secondExp.querySelector('.work-date').value = 'Jun 2017 - Dec 2019';
+
+                        secondExp.querySelector('.work-description').value = 'Developed and maintained RESTful APIs for mobile applications. Collaborated with product team to implement new features and improve application performance. Participated in agile ceremonies and contributed to architectural decisions.';
+
+                    } 
+
+                    else if (jobTitle.includes('Data')) {
+
+                        firstExp.querySelector('.work-description').value = 'Developed machine learning models that improved prediction accuracy by 25%. Built data pipelines processing terabytes of data daily. Created dashboards and reports for stakeholders to visualize key metrics and trends.';
+
+                        document.getElementById('hardSkills').value = 'Python, R, SQL, Machine Learning, Data Visualization, TensorFlow, PyTorch, Big Data, Statistics';
+
+                        document.getElementById('softSkills').value = 'Analytical Thinking, Communication, Problem-solving, Attention to Detail';
+
+                        document.getElementById('summary').value = `Analytical ${jobTitle} with expertise in transforming complex data into actionable insights. Strong background in statistical analysis, machine learning, and data visualization. Effective communicator who translates technical findings for diverse audiences.`;
+
+                    }
+
+                    else if (jobTitle.includes('Product')) {
+
+                        firstExp.querySelector('.work-description').value = 'Led product strategy and roadmap planning for SaaS platform serving 50K+ users. Conducted user research and market analysis to identify new opportunities. Collaborated with engineering and design teams to deliver features that increased customer satisfaction by 40%.';
+
+                        document.getElementById('hardSkills').value = 'Product Strategy, Roadmapping, User Research, Agile, Data Analysis, Project Management, UX Design';
+
+                        document.getElementById('softSkills').value = 'Leadership, Communication, Strategic Thinking, Negotiation, Problem-solving';
+
+                        document.getElementById('summary').value = `Strategic ${jobTitle} with expertise in leading cross-functional teams to deliver successful products. Skilled in market analysis, user research, and product lifecycle management. Focused on creating user-centered solutions that drive business growth.`;
+
+                    }
+
+                    else {
+
+                        firstExp.querySelector('.work-description').value = 'Led initiatives that resulted in significant improvements to key business metrics. Collaborated with cross-functional teams to deliver projects on time and within budget. Implemented processes that increased team productivity and efficiency.';
+
+                        document.getElementById('hardSkills').value = 'Project Management, Leadership, Strategic Planning, Communication, Problem Solving, Team Building';
+
+                        document.getElementById('softSkills').value = 'Leadership, Communication, Strategic Thinking, Problem-solving, Adaptability';
+
+                        document.getElementById('summary').value = `Results-driven ${jobTitle} with a proven track record of delivering exceptional results. Strong leadership skills with expertise in strategic planning and execution. Excellent communicator who builds effective relationships with stakeholders at all levels.`;
+
+                    }
+
+                    
+
+                    // Add education
+
+                    addEducationField();
+
+                    const firstEdu = educationContainer.querySelector('.multi-field');
+
+                    firstEdu.querySelector('.school').value = 'University of Technology';
+
+                    firstEdu.querySelector('.degree').value = 'Bachelor of Science in Computer Science';
+
+                    firstEdu.querySelector('.education-date').value = '2013 - 2017';
+
+                    
+
+                    // Add certification
+
+                    addCertificationField();
+
+                    const firstCert = certificationsContainer.querySelector('.multi-field');
+
+                    firstCert.querySelector('.certification-name').value = 'AWS Certified Developer';
+
+                    firstCert.querySelector('.certification-org').value = 'Amazon Web Services';
+
+                    firstCert.querySelector('.certification-year').value = '2021';
+
+                    
+
+                    // Add project
+
+                    addProjectField();
+
+                    const firstProj = projectsContainer.querySelector('.multi-field');
+
+                    firstProj.querySelector('.project-name').value = 'E-commerce Platform';
+
+                    firstProj.querySelector('.project-tech').value = 'React, Node.js, MongoDB';
+
+                    firstProj.querySelector('.project-description').value = 'Developed a full-stack e-commerce website with payment integration, user authentication, and admin dashboard. Implemented responsive design and optimized for performance.';
+
+                    
+
+                    // Add achievement
+
+                    addAchievementField();
+
+                    const firstAch = achievementsContainer.querySelector('.multi-field');
+
+                    firstAch.querySelector('.achievement-name').value = 'Employee of the Year';
+
+                    firstAch.querySelector('.achievement-org').value = 'Tech Innovations Inc.';
+
+                    firstAch.querySelector('.achievement-year').value = '2022';
+
+                    
+
+                    // Set other fields
+
+                    document.getElementById('languages').value = 'English (Native), Spanish (Intermediate)';
+
+                    document.getElementById('interests').value = 'Photography, Hiking, Reading, Chess';
+
+                    
+
+                    generateResume();
+
+                    showToast('AI resume generated successfully!');
+
+                } catch (error) {
+
+                    console.error('Error generating full resume:', error);
+
+                    showToast('Failed to generate resume. Please try again.', true);
+
+                } finally {
+
+                    aiGenerateBtn.innerHTML = '<i class="fas fa-wand-magic-sparkles"></i> AI Generate Full Resume';
+
+                }
+
+            }
+
+            
+
+            // Download PDF
+
+            function downloadPdf() {
+
+                const resumeElement = document.getElementById('resumePreview');
+
+                const opt = {
+
+                    margin: 10,
+
+                    filename: 'resume.pdf',
+
+                    image: { type: 'jpeg', quality: 0.98 },
+
+                    html2canvas: { scale: 2 },
+
+                    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+
+                };
+
+                
+
+                html2pdf().set(opt).from(resumeElement).save().then(() => {
+
+                    donationModal.style.display = 'flex';
+
+                });
+
+            }
+
+            
+
+            // Download DOCX
+
+            function downloadDocx() {
+
+                // Simple implementation for DOCX download
+
+                const resumeContent = document.getElementById('resumePreview').innerText;
+
+                const blob = new Blob([resumeContent], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+
+                const link = document.createElement('a');
+
+                link.href = URL.createObjectURL(blob);
+
+                link.download = 'resume.docx';
+
+                link.click();
+
+                URL.revokeObjectURL(link.href);
+
+                
+
+                donationModal.style.display = 'flex';
+
+            }
+
+            
+
+            // Reset form
+
+            function resetForm() {
+
+                if (confirm('Are you sure you want to reset all fields?')) {
+
+                    document.querySelectorAll('input, textarea').forEach(element => {
+
+                        element.value = '';
+
+                    });
+
+                    
+
+                    // Reset to one field for each multi-field section
+
+                    experiencesContainer.innerHTML = `
+
+                        <div class="multi-field">
+
+                            <button class="remove-field">&times;</button>
+
+                            <div class="form-group">
+
+                                <label>Company</label>
+
+                                <input type="text" class="company" placeholder="Company Name">
+
+                            </div>
+
+                            
+
+                            <div class="form-group">
+
+                                <label>Position</label>
+
+                                <input type="text" class="position" placeholder="Job Title">
+
+                            </div>
+
+                            
+
+                            <div class="form-group">
+
+                                <label>Date Range</label>
+
+                                <input type="text" class="work-date" placeholder="Jan 2020 - Present">
+
+                            </div>
+
+                            
+
+                            <div class="form-group">
+
+                                <label>Responsibilities & Achievements</label>
+
+                                <textarea class="work-description" placeholder="• Developed and maintained...&#10;• Led a team of..."></textarea>
+
+                            </div>
+
+                        </div>
+
+                    `;
+
+                    
+
+                    educationContainer.innerHTML = `
+
+                        <div class="multi-field">
+
+                            <button class="remove-field">&times;</button>
+
+                            <div class="form-group">
+
+                                <label>Institution</label>
+
+                                <input type="text" class="school" placeholder="University Name">
+
+                            </div>
+
+                            
+
+                            <div class="form-group">
+
+                                <label>Degree</label>
+
+                                <input type="text" class="degree" placeholder="Bachelor of Science">
+
+                            </div>
+
+                            
+
+                            <div class="form-group">
+
+                                <label>Graduation Year</label>
+
+                                <input type="text" class="education-date" placeholder="2020">
+
+                            </div>
+
+                        </div>
+
+                    `;
+
+                    
+
+                    certificationsContainer.innerHTML = `
+
+                        <div class="multi-field">
+
+                            <button class="remove-field">&times;</button>
+
+                            <div class="form-group">
+
+                                <label>Certification Name</label>
+
+                                <input type="text" class="certification-name" placeholder="AWS Certified Developer">
+
+                            </div>
+
+                            
+
+                            <div class="form-group">
+
+                                <label>Issuing Organization</label>
+
+                                <input type="text" class="certification-org" placeholder="Amazon Web Services">
+
+                            </div>
+
+                            
+
+                            <div class="form-group">
+
+                                <label>Year</label>
+
+                                <input type="text" class="certification-year" placeholder="2021">
+
+                            </div>
+
+                        </div>
+
+                    `;
+
+                    
+
+                    projectsContainer.innerHTML = `
+
+                        <div class="multi-field">
+
+                            <button class="remove-field">&times;</button>
+
+                            <div class="form-group">
+
+                                <label>Project Name</label>
+
+                                <input type="text" class="project-name" placeholder="E-commerce Website">
+
+                            </div>
+
+                            
+
+                            <div class="form-group">
+
+                                <label>Technologies Used</label>
+
+                                <input type="text" class="project-tech" placeholder="React, Node.js, MongoDB">
+
+                            </div>
+
+                            
+
+                            <div class="form-group">
+
+                                <label>Description</label>
+
+                                <textarea class="project-description" placeholder="Developed a full-stack e-commerce platform with..."></textarea>
+
+                            </div>
+
+                        </div>
+
+                    `;
+
+                    
+
+                    achievementsContainer.innerHTML = `
+
+                        <div class="multi-field">
+
+                            <button class="remove-field">&times;</button>
+
+                            <div class="form-group">
+
+                                <label>Award Name</label>
+
+                                <input type="text" class="achievement-name" placeholder="Employee of the Year">
+
+                            </div>
+
+                            
+
+                            <div class="form-group">
+
+                                <label>Issuing Organization</label>
+
+                                <input type="text" class="achievement-org" placeholder="Company Inc.">
+
+                            </div>
+
+                            
+
+                            <div class="form-group">
+
+                                <label>Year</label>
+
+                                <input type="text" class="achievement-year" placeholder="2022">
+
+                            </div>
+
+                        </div>
+
+                    `;
+
+                    
+
+                    generateResume();
+
+                    showToast('Form reset successfully');
+
+                }
+
+            }
+
+            
+
+            // Toggle edit mode
+
+            function toggleEditMode() {
+
+                isEditMode = !isEditMode;
+
+                resumePreview.contentEditable = isEditMode;
+
+                editToggle.innerHTML = isEditMode ? 
+
+                    '<i class="fas fa-times"></i> Disable Edit Mode' : 
+
+                    '<i class="fas fa-edit"></i> Toggle Edit Mode';
+
+                
+
+                if (isEditMode) {
+
+                    resumePreview.style.border = '2px dashed var(--primary)';
+
+                    resumePreview.style.padding = '20px';
+
+                    showToast('Edit mode enabled. Click on text to edit.');
+
+                } else {
+
+                    resumePreview.style.border = 'none';
+
+                    resumePreview.style.padding = '0';
+
+                    showToast('Edit mode disabled');
+
+                }
+
+            }
+
+            
+
+            // Print resume
+
+            function printResume() {
+
+                const resumeContent = document.getElementById('resumePreview').innerHTML;
+
+                const originalContent = document.body.innerHTML;
+
+                
+
+                document.body.innerHTML = resumeContent;
+
+                window.print();
+
+                document.body.innerHTML = originalContent;
+
+                
+
+                // Regenerate the resume to reattach event listeners
+
+                generateResume();
+
+            }
+
+            
+
+            // Add experience field
+
+            function addExperienceField() {
+
+                const newField = document.createElement('div');
+
+                newField.className = 'multi-field';
+
+                newField.innerHTML = `
+
+                    <button class="remove-field">&times;</button>
+
+                    <div class="form-group">
+
+                        <label>Company</label>
+
+                        <input type="text" class="company" placeholder="Company Name">
+
+                    </div>
+
+                    
+
+                    <div class="form-group">
+
+                        <label>Position</label>
+
+                        <input type="text" class="position" placeholder="Job Title">
+
+                    </div>
+
+                    
+
+                    <div class="form-group">
+
+                        <label>Date Range</label>
+
+                        <input type="text" class="work-date" placeholder="Jan 2020 - Present">
+
+                    </div>
+
+                    
+
+                    <div class="form-group">
+
+                        <label>Responsibilities & Achievements</label>
+
+                        <textarea class="work-description" placeholder="• Developed and maintained...&#10;• Led a team of..."></textarea>
+
+                    </div>
+
+                `;
+
+                experiencesContainer.appendChild(newField);
+
+            }
+
+            
+
+            // Add education field
+
+            function addEducationField() {
+
+                const newField = document.createElement('div');
+
+                newField.className = 'multi-field';
+
+                newField.innerHTML = `
+
+                    <button class="remove-field">&times;</button>
+
+                    <div class="form-group">
+
+                        <label>Institution</label>
+
+                        <input type="text" class="school" placeholder="University Name">
+
+                    </div>
+
+                    
+
+                    <div class="form-group">
+
+                        <label>Degree</label>
+
+                        <input type="text" class="degree" placeholder="Bachelor of Science">
+
+                    </div>
+
+                    
+
+                    <div class="form-group">
+
+                        <label>Graduation Year</label>
+
+                        <input type="text" class="education-date" placeholder="2020">
+
+                    </div>
+
+                `;
+
+                educationContainer.appendChild(newField);
+
+            }
+
+            
+
+            // Add certification field
+
+            function addCertificationField() {
+
+                const newField = document.createElement('div');
+
+                newField.className = 'multi-field';
+
+                newField.innerHTML = `
+
+                    <button class="remove-field">&times;</button>
+
+                    <div class="form-group">
+
+                        <label>Certification Name</label>
+
+                        <input type="text" class="certification-name" placeholder="AWS Certified Developer">
+
+                    </div>
+
+                    
+
+                    <div class="form-group">
+
+                        <label>Issuing Organization</label>
+
+                        <input type="text" class="certification-org" placeholder="Amazon Web Services">
+
+                    </div>
+
+                    
+
+                    <div class="form-group">
+
+                        <label>Year</label>
+
+                        <input type="text" class="certification-year" placeholder="2021">
+
+                    </div>
+
+                `;
+
+                certificationsContainer.appendChild(newField);
+
+            }
+
+            
+
+            // Add project field
+
+            function addProjectField() {
+
+                const newField = document.createElement('div');
+
+                newField.className = 'multi-field';
+
+                newField.innerHTML = `
+
+                    <button class="remove-field">&times;</button>
+
+                    <div class="form-group">
+
+                        <label>Project Name</label>
+
+                        <input type="text" class="project-name" placeholder="E-commerce Website">
+
+                    </div>
+
+                    
+
+                    <div class="form-group">
+
+                        <label>Technologies Used</label>
+
+                        <input type="text" class="project-tech" placeholder="React, Node.js, MongoDB">
+
+                    </div>
+
+                    
+
+                    <div class="form-group">
+
+                        <label>Description</label>
+
+                        <textarea class="project-description" placeholder="Developed a full-stack e-commerce platform with..."></textarea>
+
+                    </div>
+
+                `;
+
+                projectsContainer.appendChild(newField);
+
+            }
+
+            
+
+            // Add achievement field
+
+            function addAchievementField() {
+
+                const newField = document.createElement('div');
+
+                newField.className = 'multi-field';
+
+                newField.innerHTML = `
+
+                    <button class="remove-field">&times;</button>
+
+                    <div class="form-group">
+
+                        <label>Award Name</label>
+
+                        <input type="text" class="achievement-name" placeholder="Employee of the Year">
+
+                    </div>
+
+                    
+
+                    <div class="form-group">
+
+                        <label>Issuing Organization</label>
+
+                        <input type="text" class="achievement-org" placeholder="Company Inc.">
+
+                    </div>
+
+                    
+
+                    <div class="form-group">
+
+                        <label>Year</label>
+
+                        <input type="text" class="achievement-year" placeholder="2022">
+
+                    </div>
+
+                `;
+
+                achievementsContainer.appendChild(newField);
+
+            }
+
+            
+
+            // Show toast notification
+
+            function showToast(message, isError = false) {
+
+                toastMessage.textContent = message;
+
+                if (isError) {
+
+                    toast.querySelector('i').className = 'fas fa-exclamation-circle';
+
+                    toast.style.background = '#ff6b6b';
+
+                } else {
+
+                    toast.querySelector('i').className = 'fas fa-check-circle';
+
+                    toast.style.background = '';
+
+                }
+
+                toast.classList.add('show');
+
+                
+
+                setTimeout(() => {
+
+                    toast.classList.remove('show');
+
+                }, 3000);
+
+            }
+
+            
+
+            // Initialize the application
+
+            init();
+
+        });
+
+    </script>
+
+</body>
+
+</html>
